@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legendary Motorsports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,700;1,900&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #e8130a;
+      --red-dark: #a50d07;
+      --red-dim: rgba(232,19,10,0.15);
+      --gold: #c9a84c;
+      --white: #f2efe8;
+      --off-white: #c8c4bb;
+      --bg: #080808;
+      --surface: #0f0f0f;
+      --surface2: #141414;
+      --stripe: rgba(255,255,255,0.025);
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+
+    /* ── Speed lines background texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          105deg,
+          transparent,
+          transparent 80px,
+          rgba(255,255,255,0.012) 80px,
+          rgba(255,255,255,0.012) 81px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px;
+      height: 70px;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,19,10,0.3);
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--red) 20%, var(--red) 80%, transparent);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-emblem {
+      width: 38px;
+      height: 38px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .header-wordmark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .header-wordmark span {
+      color: var(--red);
+    }
+
+    .header-tagline {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(200,196,187,0.5);
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    nav a {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--off-white);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 100%;
+      height: 1px;
+      background: var(--red);
+      transition: right 0.25s ease;
+    }
+
+    nav a:hover { color: var(--white); }
+    nav a:hover::after { right: 0; }
+
+    .nav-cta {
+      background: var(--red) !important;
+      color: var(--white) !important;
+      padding: 10px 22px;
+      letter-spacing: 2px;
+    }
+
+    .nav-cta::after { display: none; }
+    .nav-cta:hover { background: var(--red-dark) !important; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Animated speed-burst */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 55%;
+      transform: translate(-50%, -50%);
+      width: 900px; height: 900px;
+      background: conic-gradient(
+        from 270deg,
+        transparent 0deg,
+        rgba(232,19,10,0.06) 10deg,
+        transparent 20deg,
+        transparent 30deg,
+        rgba(232,19,10,0.04) 40deg,
+        transparent 50deg,
+        transparent 70deg,
+        rgba(232,19,10,0.07) 80deg,
+        transparent 95deg,
+        transparent 120deg,
+        rgba(232,19,10,0.05) 130deg,
+        transparent 145deg,
+        transparent 200deg,
+        rgba(232,19,10,0.04) 210deg,
+        transparent 225deg,
+        transparent 260deg,
+        rgba(232,19,10,0.06) 270deg
+      );
+      animation: spin 28s linear infinite;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 60% 50%, rgba(232,19,10,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,0,0,0.9) 0%, transparent 60%);
+    }
+
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    /* Grid overlay */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 60% 50%, black 0%, transparent 80%);
+      z-index: 1;
+    }
+
+    /* Big diagonal number */
+    .hero-number {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-55%);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(260px, 28vw, 420px);
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(232,19,10,0.12);
+      letter-spacing: -10px;
+      z-index: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 820px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s ease forwards;
+    }
+
+    .hero-kicker-line {
+      width: 40px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .hero-kicker span {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(72px, 10vw, 130px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s ease forwards;
+    }
+
+    .hero h1 .accent {
+      color: var(--red);
+      display: block;
+    }
+
+    .hero-sub {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 32px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s ease forwards;
+    }
+
+    .hero-sub p {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--off-white);
+    }
+
+    .hero-sub p span {
+      color: var(--red);
+      margin: 0 4px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 48px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s ease forwards;
+    }
+
+    .btn-hero {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.2s;
+    }
+
+    .btn-hero-primary {
+      background: var(--red);
+      color: var(--white);
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+
+    .btn-hero-primary:hover {
+      background: #ff1f15;
+    }
+
+    .btn-hero-outline {
+      background: transparent;
+      color: var(--off-white);
+      border: 1px solid rgba(200,196,187,0.3);
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+
+    .btn-hero-outline:hover {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      right: 48px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeIn 1s 1.4s ease forwards;
+    }
+
+    .scroll-indicator span {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(200,196,187,0.4);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, transparent, rgba(232,19,10,0.6));
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+    /* ── Stat strip ── */
+    .stats-strip {
+      position: relative;
+      z-index: 10;
+      background: var(--red);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .stat {
+      flex: 1;
+      max-width: 220px;
+      padding: 28px 32px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      position: relative;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 48px;
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+
+    /* ── What We Do ── */
+    .services {
+      padding: 120px 48px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 32px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .section-label span {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(48px, 6vw, 80px);
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 64px;
+      max-width: 600px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    .service-card:hover { background: var(--surface2); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 72px;
+      color: rgba(232,19,10,0.1);
+      line-height: 1;
+      margin-bottom: 12px;
+      transition: color 0.3s;
+    }
+
+    .service-card:hover .service-num { color: rgba(232,19,10,0.2); }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .service-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--off-white);
+      opacity: 0.7;
+    }
+
+    /* ── Divider ── */
+    .red-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent 0%, var(--red) 30%, var(--red) 70%, transparent 100%);
+      margin: 0 48px;
+      opacity: 0.4;
+    }
+
+    /* ── About ── */
+    .about {
+      padding: 120px 48px;
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-box {
+      background: var(--surface);
+      border: 1px solid rgba(232,19,10,0.2);
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(232,19,10,0.03) 20px,
+        rgba(232,19,10,0.03) 21px
+      );
+    }
+
+    .about-big-text {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 120px;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(232,19,10,0.3);
+      text-transform: uppercase;
+      letter-spacing: -4px;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 100px;
+      height: 100px;
+      background: var(--red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    .about-badge-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 28px;
+      line-height: 1;
+      color: white;
+    }
+
+    .about-badge-label {
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .about-content .section-title {
+      margin-bottom: 24px;
+    }
+
+    .about-content p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(200,196,187,0.8);
+      margin-bottom: 20px;
+    }
+
+    .about-content p strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .about-rule {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .about-rule-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(232,19,10,0.3);
+    }
+
+    .about-rule-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    /* ── Marquee ── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--surface);
+      border-top: 1px solid rgba(232,19,10,0.2);
+      border-bottom: 1px solid rgba(232,19,10,0.2);
+      padding: 20px 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 18s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 32px;
+      white-space: nowrap;
+    }
+
+    .marquee-item span {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 20px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--off-white);
+      opacity: 0.5;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 10;
+      background: var(--surface);
+      border-top: 2px solid var(--red);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .footer-brand h2 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 28px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .footer-brand span { color: var(--red); }
+
+    .footer-brand p {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(200,196,187,0.35);
+      margin-top: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+    }
+
+    .footer-links a {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--off-white);
+      text-decoration: none;
+      opacity: 0.5;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .footer-links a:hover { opacity: 1; color: var(--red); }
+
+    .footer-copy {
+      text-align: right;
+    }
+
+    .footer-copy p {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(200,196,187,0.3);
+    }
+
+    /* ── Konami overlay ── */
+    #secret-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #secret-overlay.active { display: flex; }
+
+    #secret-box {
+      background: var(--surface);
+      border: 1px solid rgba(232,19,10,0.4);
+      padding: 48px 56px;
+      text-align: center;
+      min-width: 340px;
+      position: relative;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    }
+
+    #secret-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+    }
+
+    #secret-box p {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: rgba(200,196,187,0.5);
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin: 0 0 20px;
+    }
+
+    #secret-input {
+      background: #000;
+      border: 1px solid rgba(232,19,10,0.3);
+      color: var(--red);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 6px;
+      padding: 12px 20px;
+      width: 100%;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    #secret-input:focus { border-color: var(--red); }
+
+    #secret-error {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-top: 14px;
+      min-height: 18px;
+    }
+
+    #secret-hint {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: rgba(200,196,187,0.2) !important;
+      margin-top: 20px;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <a href="#home" class="header-logo">
+    <svg class="logo-emblem" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="19,2 36,32 2,32" fill="none" stroke="#e8130a" stroke-width="2"/>
+      <polygon points="19,10 29,28 9,28" fill="rgba(232,19,10,0.12)" stroke="rgba(232,19,10,0.4)" stroke-width="1"/>
+      <line x1="19" y1="2" x2="19" y2="10" stroke="#e8130a" stroke-width="2"/>
+      <circle cx="19" cy="19" r="3.5" fill="#e8130a"/>
+    </svg>
+    <div>
+      <div class="header-wordmark">Legendary <span>Motorsports</span></div>
+      <div class="header-tagline">Est. 2026 &mdash; </div>
+    </div>
+  </a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#about" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">01</div>
+
+  <div class="hero-content">
+    <div class="hero-kicker">
+      <div class="hero-kicker-line"></div>
+      <span>Est. 2026 &mdash; Cars: We Have Them</span>
+    </div>
+    <h1>
+      Drive a
+      <span class="accent">Car</span>
+    </h1>
+    <div class="hero-sub">
+      <p>Motors <span>&#9670;</span> Men <span>&#9670;</span> Mahogany Flooring</p>
+    </div>
+    <div class="hero-actions">
+      <a href="#services" class="btn-hero btn-hero-primary">Our Services</a>
+      <a href="#about" class="btn-hero btn-hero-outline">Our Story</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Stats strip -->
+<div class="stats-strip">
+  <div class="stat">
+    <div class="stat-number">at least 6+</div>
+    <div class="stat-label">Builds Completed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">almost 1</div>
+    <div class="stat-label">Year in Race</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">2</div>
+    <div class="stat-label">Clients</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">0</div>
+    <div class="stat-label">Championship Builds</div>
+  </div>
+</div>
+
+<!-- Services -->
+<section id="services" class="services">
+  <div class="section-label"><span>What We Do</span></div>
+  <h2 class="section-title">We build cars <br>that sometimes drive</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Custom Builds</div>
+      <p class="service-desc">We put the cars together out of other cars. sometimes they function. most times, they don't.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Track Tuning</div>
+      <p class="service-desc">We hired a professional sound engineer to -- wait, not that kind of track? dang it.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Premium Vehicles</div>
+      <p class="service-desc">We charge a premium for basically useless junk. Just like all other designer brands.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>Legendary Motorsports</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Performance Builds</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Custom Tuning</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Track Ready</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Est. 2026</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Drive a Car</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Legendary Motorsports</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Cars are made Here</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Trevor approved</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Cars sometimes drive</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>please buy a car</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>car car car</span><div class="marquee-dot"></div></div>
+  </div>
+</div>
+
+<div class="red-divider" style="margin-top:0;"></div>
+
+<!-- About -->
+<section id="about" class="about">
+  <div class="about-visual">
+    <div class="about-box">
+      <div class="about-big-text">LM</div>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-num">1</div>
+      <div class="about-badge-label">Years<br>Racing</div>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="section-label"><span>About Us</span></div>
+    <h2 class="section-title">We Don't<br>Build Slow -- wait maybe we do</h2>
+    <p>Legendary Motorsports was founded on a single conviction: <strong>we need money</strong>. So, we decided to make cars. Poorly. I guess. </p>
+
+    <div class="about-rule">
+      <div class="about-rule-line"></div>
+      <div class="about-rule-text">Motors. Men. Mahogany Flooring.</div>
+      <div class="about-rule-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">
+    <h2>Legendary <span>Moto</span></h2>
+    <p>&copy; 2026 All Rights Reserved</p>
+  </div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+  </div>
+  <div class="footer-copy">
+    <p>Car Division<br>Est. 2026</p>
+  </div>
+</footer>
+
+<!-- Konami secret overlay -->
+<div id="secret-overlay">
+  <div id="secret-box">
+    <p>&#9670; Enter Access Code &#9670;</p>
+    <input type="password" id="secret-input" placeholder="••••••••" autocomplete="off" />
+    <div id="secret-error"></div>
+    <p id="secret-hint">ESC to dismiss</p>
+  </div>
+</div>
+<script>
+  function triggerGlitch(url) {
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = 'position:fixed;inset:0;z-index:99999;width:100%;height:100%;pointer-events:none;';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let frame = 0;
+    const totalFrames = 28;
+
+    function drawGlitch() {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const progress = frame / totalFrames;
+
+      ctx.fillStyle = `rgba(8,8,8,${Math.min(progress * 1.8, 1)})`;
+      ctx.fillRect(0, 0, w, h);
+
+      const sliceCount = Math.floor(6 + progress * 14);
+      for (let i = 0; i < sliceCount; i++) {
+        const y = Math.random() * h;
+        const sliceH = Math.random() * 18 + 2;
+        const offset = (Math.random() - 0.5) * 80 * (1 - progress * 0.5);
+        const alpha = Math.random() * 0.7 * (1 - progress * 0.6);
+        ctx.fillStyle = `rgba(232,19,10,${alpha})`;
+        ctx.fillRect(offset, y, w, sliceH);
+        ctx.fillStyle = `rgba(255,255,255,${alpha * 0.4})`;
+        ctx.fillRect(offset + 4, y, w, sliceH * 0.4);
+      }
+
+      for (let i = 0; i < 12; i++) {
+        const bx = Math.random() * w;
+        const by = Math.random() * h;
+        ctx.fillStyle = `rgba(${Math.random() > 0.5 ? '232,19,10' : '242,239,232'},${Math.random() * 0.15})`;
+        ctx.fillRect(bx, by, Math.random() * 120 + 10, Math.random() * 8 + 2);
+      }
+
+      frame++;
+      if (frame < totalFrames) requestAnimationFrame(drawGlitch);
+      else window.location.href = url;
+    }
+
+    requestAnimationFrame(drawGlitch);
+  }
+</script>
+<script>
+  const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  const SECRET_PASSWORD = 'yurt';
+  const REDIRECT_URL = 'khans_yurt.html';
+
+  let konamiProgress = 0;
+  const overlay = document.getElementById('secret-overlay');
+  const input = document.getElementById('secret-input');
+  const errorMsg = document.getElementById('secret-error');
+
+  document.addEventListener('keydown', (e) => {
+    if (overlay.classList.contains('active')) {
+      if (e.key === 'Escape') closeOverlay();
+      return;
+    }
+    if (e.key === KONAMI[konamiProgress]) {
+      konamiProgress++;
+      if (konamiProgress === KONAMI.length) { konamiProgress = 0; openOverlay(); }
+    } else {
+      konamiProgress = (e.key === KONAMI[0]) ? 1 : 0;
+    }
+  });
+
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkPassword(); });
+
+  function openOverlay() {
+    overlay.classList.add('active');
+    errorMsg.textContent = '';
+    input.value = '';
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function closeOverlay() {
+    overlay.classList.remove('active');
+    input.value = '';
+    errorMsg.textContent = '';
+  }
+
+  function checkPassword() {
+    if (input.value.trim().toLowerCase() === SECRET_PASSWORD) {
+      triggerGlitch(REDIRECT_URL);
+    } else {
+      errorMsg.textContent = 'Access denied.';
+      input.value = '';
+      input.focus();
+    }
+  }
+
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
+</script>
+
+</body>
+</html>
